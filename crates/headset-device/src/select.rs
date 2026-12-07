@@ -7,8 +7,7 @@ use crate::model::CollectionInfo;
 /// `0x0577` or any other id here — `docs/device-research.md` explicitly
 /// refutes that PID for this hardware.
 pub const SUPPORTED_VENDOR_ID: u16 = 0x1532;
-pub const SUPPORTED_PRODUCT_IDS: &[u16] = &[0x101B];
-
+pub const SUPPORTED_PRODUCT_IDS: &[u16] = &[0x101B, 0x0A58];
 /// True when `c` belongs to a device this project has been tested against.
 pub fn is_supported_device(c: &CollectionInfo) -> bool {
     c.vendor_id == SUPPORTED_VENDOR_ID && SUPPORTED_PRODUCT_IDS.contains(&c.product_id)
