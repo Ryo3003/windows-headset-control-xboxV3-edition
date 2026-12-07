@@ -1,0 +1,24 @@
+name: build
+
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup target add x86_64-pc-windows-gnu
+
+      - name: Build
+        run: cargo build --workspace --release --target x86_64-pc-windows-gnu
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: headset-tray
+          path: |
+            target/x86_64-pc-windows-gnu/release/headsetctl.exe
+            target/x86_64-pc-windows-gnu/release/headset-tray.exe
